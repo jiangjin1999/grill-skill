@@ -2,21 +2,17 @@
 
 ## Quick Start
 
+```text
 Recommended: use this in Codex Plan mode.
 
 Install:
-
-```text
 $skill-installer install https://github.com/jiangjin1999/grill-before-goal/tree/main/skills/grill
-```
 
 Use:
-
-```text
 $grill I want to ...
 ```
 
-Claude Code:
+Claude Code use:
 
 ```text
 /grill I want to ...
