@@ -9,6 +9,10 @@ description: Enter the grill-before-goal pre-execution interrogation workflow fo
 
 Turn a fuzzy request into a concrete, verifiable goal before any implementation work starts. This skill is the `grill-before-goal` workflow, while the practical trigger remains `grill` (`/grill` in Claude Code and `$grill` in Codex). Stay skeptical but economical: ask the questions that materially change execution, make sensible low-risk assumptions for the rest, and produce a Markdown specification that becomes the source of truth for later execution.
 
+## Resource Map
+
+- `references/spec-template.md`: Load only when the goal is clear enough to write the source-of-truth spec.
+
 ## Operating Mode
 
 When this skill is invoked:
@@ -59,7 +63,7 @@ Cover these targets, but do not interrogate each one exhaustively. Focus on the 
 3. When the goal is clear enough, write or update a Markdown file:
    - If the current project already has `task_plan.md`, `findings.md`, and `progress.md`, write the final goal spec at the top of `task_plan.md` so it becomes the visible source of truth.
    - Otherwise default to `GOAL_SPEC.md` in the current project directory unless the user names another path.
-4. Use `references/spec-template.md` as the structure. Load it before writing the spec.
+4. Load `references/spec-template.md` and use it as the structure before writing the spec.
 5. After writing the spec, summarize the strict acceptance criteria and ask for approval before implementation begins.
 
 ## Quality Gate
