@@ -6,17 +6,13 @@
 Recommended: use this in Codex Plan mode.
 
 Install:
-$skill-installer install https://github.com/jiangjin1999/grill-before-goal/tree/main/skills/grill
+/skill-installer install https://github.com/jiangjin1999/grill-before-goal/tree/main/skills/grill
 
 Use:
-$grill I want to ...
-```
-
-Claude Code use:
-
-```text
 /grill I want to ...
 ```
+
+Works in both Codex and Claude Code.
 
 `grill-before-goal` is a lightweight Agent Skill for turning fuzzy goals into strict, verifiable specs before implementation starts. The package name is `grill-before-goal`; the practical skill trigger remains `grill`.
 

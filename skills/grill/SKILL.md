@@ -1,13 +1,13 @@
 ---
 name: grill
-description: Enter the grill-before-goal pre-execution interrogation workflow for fuzzy goals. Use when the user invokes $grill or /grill, asks for grill mode, wants to clarify a goal before work starts, wants a skeptical interview, or needs a Markdown source-of-truth spec with strict acceptance criteria before implementation.
+description: Enter the grill-before-goal pre-execution interrogation workflow for fuzzy goals. Use when the user invokes /grill, asks for grill mode, wants to clarify a goal before work starts, wants a skeptical interview, or needs a Markdown source-of-truth spec with strict acceptance criteria before implementation.
 ---
 
 # Grill
 
 ## Purpose
 
-Turn a fuzzy request into a concrete, verifiable goal before any implementation work starts. This skill is the `grill-before-goal` workflow, while the practical trigger remains `grill` (`/grill` in Claude Code and `$grill` in Codex). Stay skeptical but economical: ask the questions that materially change execution, make sensible low-risk assumptions for the rest, and produce a Markdown specification that becomes the source of truth for later execution.
+Turn a fuzzy request into a concrete, verifiable goal before any implementation work starts. This skill is the `grill-before-goal` workflow, while the practical trigger remains `/grill` in both Claude Code and Codex. Stay skeptical but economical: ask the questions that materially change execution, make sensible low-risk assumptions for the rest, and produce a Markdown specification that becomes the source of truth for later execution.
 
 ## Resource Map
 
