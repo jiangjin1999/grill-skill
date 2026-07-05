@@ -1,6 +1,6 @@
-# Grill Skill
+# Grill Before Goal
 
-`grill` is a lightweight Agent Skill for turning fuzzy goals into strict, verifiable specs before implementation starts.
+`grill-before-goal` is a lightweight Agent Skill for turning fuzzy goals into strict, verifiable specs before implementation starts. The package name is `grill-before-goal`; the practical skill trigger remains `grill`.
 
 It makes the agent enter a pre-execution interrogation mode: ask skeptical follow-up questions, reject vague answers, clarify goals, constraints, non-goals, success criteria, and definition of done, then write a Markdown source-of-truth spec.
 
@@ -20,6 +20,8 @@ Claude Code:
 
 Plan mode is recommended for complex or risky work, but the skill also works in normal conversation.
 
+In normal conversation, the skill prefers compact tables with recommended choices when that makes the next answer easier. In Plan mode, it can use freer staged questioning for deeper exploration.
+
 ## Install
 
 Codex:
@@ -36,15 +38,15 @@ mkdir -p ~/.claude/skills
 cp -R skills/grill ~/.claude/skills/grill
 ```
 
-From Codex, you can also install from the GitHub path once this repository is published:
+From Codex, you can also install from the GitHub path:
 
 ```text
-$skill-installer install https://github.com/jiangjin1999/grill-skill/tree/main/skills/grill
+$skill-installer install https://github.com/jiangjin1999/grill-before-goal/tree/main/skills/grill
 ```
 
 ## Output
 
-By default, the skill writes `GOAL_SPEC.md` in the current project directory after the goal is clear enough. The spec includes:
+After the goal is clear enough, the skill writes a source-of-truth Markdown spec. If the current project already has `task_plan.md`, `findings.md`, and `progress.md`, it writes the final goal spec at the top of `task_plan.md`; otherwise it defaults to `GOAL_SPEC.md` unless you choose another path. The spec includes:
 
 - goal
 - user value

@@ -1,13 +1,13 @@
 ---
 name: grill
-description: Enter a pre-execution interrogation workflow for fuzzy goals. Use when the user invokes $grill or /grill, asks for grill mode, wants to clarify a goal before work starts, wants a skeptical interview, or needs a Markdown source-of-truth spec with strict acceptance criteria before implementation.
+description: Enter the grill-before-goal pre-execution interrogation workflow for fuzzy goals. Use when the user invokes $grill or /grill, asks for grill mode, wants to clarify a goal before work starts, wants a skeptical interview, or needs a Markdown source-of-truth spec with strict acceptance criteria before implementation.
 ---
 
 # Grill
 
 ## Purpose
 
-Turn a fuzzy request into a concrete, verifiable goal before any implementation work starts. Stay skeptical, ask follow-up questions, reject vague answers, and produce a Markdown specification that becomes the source of truth for later execution.
+Turn a fuzzy request into a concrete, verifiable goal before any implementation work starts. This skill is the `grill-before-goal` workflow, while the practical trigger remains `grill` (`/grill` in Claude Code and `$grill` in Codex). Stay skeptical, ask follow-up questions, reject vague answers, and produce a Markdown specification that becomes the source of truth for later execution.
 
 ## Operating Mode
 
@@ -17,9 +17,11 @@ When this skill is invoked:
 2. Recommend using Plan mode for complex, risky, expensive, or multi-file work. Do not block normal conversation if the user continues without Plan mode.
 3. Use the user's current language unless they request another language.
 4. Ask focused questions in batches of 1-5. Prefer fewer, sharper questions over long forms.
-5. Challenge ambiguity explicitly. If an answer is vague, say what is missing and ask again.
-6. Do not start implementation, destructive actions, publishing, migrations, or broad research until the source-of-truth spec exists and passes the quality gate.
-7. It is acceptable to read local context, docs, or examples when doing so helps ask better questions. Keep this read-only unless writing the final spec.
+5. In normal conversation mode, prefer compact tables with recommended choices when they make the next user response easier. Put the recommended option first and invite the user to confirm, choose another option, or rewrite.
+6. In Plan mode, use freer staged questioning when it helps deeper exploration; do not force every round into a table.
+7. Challenge ambiguity explicitly. If an answer is vague, say what is missing and ask again.
+8. Do not start implementation, destructive actions, publishing, migrations, or broad research until the source-of-truth spec exists and passes the quality gate.
+9. It is acceptable to read local context, docs, or examples when doing so helps ask better questions. Keep this read-only unless writing the final spec.
 
 ## Question Targets
 
@@ -43,13 +45,16 @@ Keep questioning until the spec can answer all of these:
 - When the user asks for many things, separate must-have from later.
 - When success cannot be made quantitative, create a binary manual review standard.
 - When the user does not know an answer, propose 2-3 concrete options and ask them to choose or edit.
+- In normal conversation mode, use a table for choices when it reduces ambiguity; in Plan mode, use whatever structure makes the investigation clearest.
 - If uncertainty remains after two rounds, write it as an explicit assumption or open question rather than hiding it.
 
 ## Spec Workflow
 
 1. Collect enough information through questioning.
 2. Draft a concise spec in chat first if major tradeoffs remain.
-3. When the goal is clear enough, write or update a Markdown file. Default to `GOAL_SPEC.md` in the current project directory unless the user names another path.
+3. When the goal is clear enough, write or update a Markdown file:
+   - If the current project already has `task_plan.md`, `findings.md`, and `progress.md`, write the final goal spec at the top of `task_plan.md` so it becomes the visible source of truth.
+   - Otherwise default to `GOAL_SPEC.md` in the current project directory unless the user names another path.
 4. Use `references/spec-template.md` as the structure. Load it before writing the spec.
 5. After writing the spec, summarize the strict acceptance criteria and ask for approval before implementation begins.
 
