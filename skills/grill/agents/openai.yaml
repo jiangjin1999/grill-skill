@@ -1,0 +1,7 @@
+interface:
+  display_name: "Grill"
+  short_description: "Interrogate fuzzy goals into strict specs"
+  default_prompt: "Use $grill to clarify my goal before implementation and write a strict GOAL_SPEC.md."
+
+policy:
+  allow_implicit_invocation: false
